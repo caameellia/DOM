@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 1</title>
+  <style>
+    .page { padding: 40px; min-height: 100vh; transition: 0.3s; }
+    .page.dark { background: #1e1e1e; color: #f0f0f0; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <h1>Привет!</h1>
+    <button id="themeBtn">Тёмная тема</button>
+  </div>
+
+  <script>
+    const page = document.getElementById('page');
+    const btn = document.getElementById('themeBtn');
+    let isDark = false; // состояние храним в переменной
+
+    btn.addEventListener('click', () => {
+      isDark = !isDark;
+      page.classList.toggle('dark', isDark);
+      btn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+    });
+  </script>
+</body>
+</html>

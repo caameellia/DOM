@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 3</title>
+  <style>
+    li { margin: 6px 0; }
+    .delete-btn { margin-left: 10px; color: red; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <input type="text" id="taskInput" placeholder="Новая задача...">
+  <button id="addBtn">Добавить</button>
+  <ul id="list"></ul>
+
+  <script>
+    const input = document.getElementById('taskInput');
+    const addBtn = document.getElementById('addBtn');
+    const list = document.getElementById('list');
+
+    addBtn.addEventListener('click', () => {
+      const text = input.value.trim();
+      if (text === '') return; // пустую строку не добавляем
+
+      const li = document.createElement('li');
+      li.textContent = text;
+
+      const del = document.createElement('span');
+      del.textContent = '✕';
+      del.className = 'delete-btn';
+
+      li.append(del);
+      list.append(li);
+      input.value = '';
+    });
+
+    // Делегирование: один обработчик на весь список
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('.delete-btn');
+      if (!btn) return;
+      btn.closest('li').remove();
+    });
+  </script>
+</body>
+</html>

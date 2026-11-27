@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 7</title>
+  <style>
+    .item { border-bottom: 1px solid #ccc; }
+    .question {
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      background: #fafafa;
+    }
+    .answer {
+      padding: 0 12px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+    }
+    .item.open .answer { padding: 12px; max-height: 200px; }
+  </style>
+</head>
+<body>
+  <div id="faq">
+    <div class="item">
+      <div class="question">Кто первый дошел до стрипухи в GTA VI?<span class="icon">+</span></div>
+      <div class="answer">ZLOYn</div>
+    </div>
+    <div class="item">
+      <div class="question">Кто выиграет в слей кинг?<span class="icon">+</span></div>
+      <div class="answer">dangerlyoha</div>
+    </div>
+    <div class="item">
+      <div class="question">? <span class="icon">+</span></div>
+      <div class="answer">😎</div>
+    </div>
+  </div>
+
+  <script>
+    const faq = document.getElementById('faq');
+
+    faq.addEventListener('click', (e) => {
+      const question = e.target.closest('.question');
+      if (!question) return;
+
+      const item = question.parentElement;
+      const isOpen = item.classList.contains('open');
+
+      // закрываем все открытые
+      faq.querySelectorAll('.item').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.icon').textContent = '+';
+      });
+
+      // если кликнули по закрытому — открываем его
+      if (!isOpen) {
+        item.classList.add('open');
+        item.querySelector('.icon').textContent = '−';
+      }
+    });
+  </script>
+</body>
+</html>

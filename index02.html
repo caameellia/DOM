@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 2</title>
+  <style>
+    .counter { margin-top: 8px; font-size: 14px; color: #555; }
+    .counter.limit { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <input type="text" id="input" placeholder="Введите текст...">
+  <div class="counter" id="counter">Введено: 0 / 100</div>
+
+  <script>
+    const input = document.getElementById('input');
+    const counter = document.getElementById('counter');
+    const MAX = 100;
+
+    input.addEventListener('input', () => {
+      const len = input.value.length;
+      counter.textContent = `Введено: ${len} / ${MAX}`;
+      // больше 100 — красный
+      counter.classList.toggle('limit', len > MAX);
+    });
+  </script>
+</body>
+</html>

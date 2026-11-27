@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 4</title>
+  <style>
+    .cards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .card {
+      padding: 20px 30px;
+      background: #eef;
+      border-radius: 8px;
+      border: 1px solid #ccd;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" id="search" placeholder="Поиск фрукта...">
+  <div class="cards" id="cards">
+    <div class="card">Яблоко</div>
+    <div class="card">Банан</div>
+    <div class="card">Апельсин</div>
+    <div class="card">Груша</div>
+    <div class="card">Киви</div>
+    <div class="card">Манго</div>
+  </div>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = document.querySelectorAll('.card');
+
+    search.addEventListener('input', () => {
+      const query = search.value.toLowerCase().trim();
+
+      cards.forEach(card => {
+        const name = card.textContent.toLowerCase();
+        // скрываем, если подстрока не найдена
+        card.hidden = !name.includes(query);
+      });
+    });
+  </script>
+</body>
+</html>
